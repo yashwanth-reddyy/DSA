@@ -1,30 +1,31 @@
 class Solution {
     public int numIslands(char[][] grid) {
-        int sum =0;
+        int count=0;
         for(int i =0;i<grid.length;i++){
             for(int j =0;j<grid[0].length;j++){
                 if(grid[i][j]=='1'){
-                    sum++;
-                    dfs(grid,i,j);
+                    count++;
+                    dfs(i,j,grid);
                 }
             }
         }
-        return sum;
+     return count;
     }
-    public void dfs(char grid[][], int i, int j){
-        if(i>=grid.length||i<0){
+    public void dfs(int i ,int j ,char grid[][]){
+         if(i<0||i>=grid.length){
             return;
         }
-        if(j>=grid[0].length||j<0){
+        if(j<0||j>=grid[0].length){
             return;
         }
         if(grid[i][j]=='0'){
             return;
         }
         grid[i][j]='0';
-        dfs(grid,i+1,j);
-        dfs(grid,i,j+1);
-        dfs(grid,i-1,j);
-        dfs(grid,i,j-1);
+        dfs(i+1,j,grid);
+        dfs(i-1,j,grid);
+        dfs(i,j+1,grid);
+        dfs(i,j-1,grid);
+
     }
 }
